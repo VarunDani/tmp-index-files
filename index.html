@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Agent</title>
+</head>
+<body>
+  <h2>🎤 Click to Record Your Voice</h2>
+  <button id="recordBtn">Start Recording</button>
+  <p id="result"></p>
+
+  <script>
+    const btn = document.getElementById("recordBtn");
+    const result = document.getElementById("result");
+    let recorder, audioChunks = [];
+
+    btn.onclick = async () => {
+      if (!recorder) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => audioChunks.push(e.data);
+        recorder.onstop = sendAudio;
+      }
+
+      if (recorder.state === "inactive") {
+        audioChunks = [];
+        recorder.start();
+        btn.innerText = "Stop Recording";
+      } else {
+        recorder.stop();
+        btn.innerText = "Start Recording";
+      }
+    };
+
+    async function sendAudio() {
+      const blob = new Blob(audioChunks, { type: 'audio/wav' });
+      const formData = new FormData();
+      formData.append('audio', blob, 'recording.wav');
+
+      const res = await fetch('http://localhost:10999/transcribe', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      result.innerText = `You said: "${data.text}"`;
+    }
+  </script>
+</body>
+</html>
+
