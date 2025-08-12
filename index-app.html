@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Acme Inc</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+        hljs.highlightAll();
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+        }
+        .glassmorphism {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .main-content {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .sidebar-icon {
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-icon:hover {
+            background-color: rgba(75, 85, 99, 0.5);
+            transform: scale(1.1);
+        }
+        .active-channel {
+            background-color: #4f46e5;
+        }
+        .code-block {
+            background-color: #1E293B;
+        }.hljs {
+            background: #1E293B !important;
+            color: #d1d5db !important;padding: 1rem;
+        }
+        .hljs-keyword {
+            color: #c084fc !important;}
+        .hljs-string {
+            color: #a5b4fc !important;}
+        .hljs-comment {
+            color: #9ca3af !important;}
+        .hljs-number {
+             color: #6ee7b7 !important;}
+        .hljs-title.function_ {
+             color: #60a5fa !important;}
+         .hljs-params {
+            color: #fca5a5 !important;}
+        .hljs-built_in {
+            color: #f9a8d4 !important;}
+        .hljs-decorator {
+            color: #fcd34d !important;}
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+        .recording-btn.active {
+            background-color: #dc2626;}
+    </style>
+</head>
+<body class="text-gray-100">
+<div class="flex h-screen">
+<aside class="w-20 flex flex-col items-center p-4 space-y-6 glassmorphism">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-900 font-bold text-xl"> C </div>
+<nav class="flex flex-col items-center space-y-4">
+<a class="sidebar-icon p-3 rounded-xl flex items-center justify-center" href="#">
+<span class="material-icons">home</span>
+</a>
+<a class="sidebar-icon p-3 rounded-xl flex items-center justify-center" href="#">
+<span class="material-icons">chat_bubble</span>
+</a>
+<a class="sidebar-icon p-3 rounded-xl bg-gray-700 flex items-center justify-center" href="#">
+<span class="material-icons">flash_on</span>
+</a>
+<a class="sidebar-icon p-3 rounded-xl flex items-center justify-center" href="#">
+<span class="material-icons">more_horiz</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-700 transition">
+<span class="material-icons text-white">add</span>
+</button>
+</div>
+</aside>
+<div class="flex flex-1 flex-col">
+<header class="h-16 flex items-center justify-between px-6 glassmorphism z-10 shrink-0">
+<div class="flex items-center space-x-4">
+<div class="flex items-center">
+<span class="material-icons text-gray-400 text-xl">tag</span>
+<h1 class="text-lg font-semibold text-white ml-2">project-gizmo</h1>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">search</span>
+<input class="bg-gray-800 border border-gray-700 rounded-lg pl-10 pr-4 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-100" placeholder="Search Acme Inc" type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-gray-700 transition flex items-center justify-center">
+<span class="material-icons">nights_stay</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<div class="w-64 glassmorphism p-4 flex-col hidden sm:flex">
+<div class="mb-6">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-semibold text-gray-400 uppercase">Channels</h2>
+<button class="text-gray-300 hover:text-white flex items-center justify-center">
+<span class="material-icons text-xl">add</span>
+</button>
+</div>
+<nav class="mt-2 space-y-1">
+<a class="flex items-center px-3 py-2 text-gray-200 rounded-md hover:bg-gray-700" href="#">
+<span class="material-icons mr-3 text-gray-400 text-xl">campaign</span>
+<span>announcements</span>
+</a>
+<a class="flex items-center px-3 py-2 text-white rounded-md active-channel" href="#">
+<span class="material-icons mr-3 text-xl">rocket_launch</span>
+<span class="font-semibold">project-gizmo</span>
+</a>
+<a class="flex items-center px-3 py-2 text-gray-200 rounded-md hover:bg-gray-700" href="#">
+<span class="material-icons mr-3 text-gray-400 text-xl">group</span>
+<span>team-marketing</span>
+</a>
+</nav>
+</div>
+</div>
+<main class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 bg-gray-900 rounded-tl-2xl main-content overflow-hidden relative">
+<div class="lg:col-span-2 flex flex-col p-4 sm:p-8 overflow-y-auto custom-scrollbar relative">
+<div class="space-y-8 flex-grow">
+<div class="bg-gray-800 rounded-xl shadow-lg flex flex-col">
+<div class="flex items-center justify-between p-4 border-b border-gray-700">
+<h2 class="font-semibold text-lg text-white">DATA_LOADER</h2>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">play_arrow</span>
+</button>
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto code-block">
+<pre><code class="language-python text-sm">import pandas as pd
+@data_loader
+def load_data(args, **kwargs):
+    """
+    Loads data from a given URL and returns a Pandas DataFrame object.
+    """
+    uri = 'https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv'
+    return pd.read_csv(uri)</code></pre>
+</div>
+</div>
+<div class="bg-gray-800 rounded-xl shadow-lg flex flex-col">
+<div class="flex items-center justify-between p-4 border-b border-gray-700">
+<h2 class="font-semibold text-lg text-white">DATA_EXPORTER</h2>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">play_arrow</span>
+</button>
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto code-block">
+<pre><code class="language-python text-sm">from pandas import DataFrame
+@data_exporter
+def export_data(df: DataFrame, **kwargs) -&gt; None:
+    """
+    Exports data to some source.
+    """
+    print(df.head())</code></pre>
+</div>
+</div>
+<div class="bg-gray-800 rounded-xl shadow-lg flex flex-col">
+<div class="flex items-center justify-between p-4 border-b border-gray-700">
+<h2 class="font-semibold text-lg text-white">TRANSFORMER</h2>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">play_arrow</span>
+</button>
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto code-block rounded-b-xl">
+<pre><code class="language-python text-sm">from pandas import DataFrame
+@transformer
+def transform(df: DataFrame, **kwargs) -&gt; DataFrame:
+    """
+    Template code for a transformer block.
+    """
+    df['age_fare_ratio'] = df['Age'] / df['Fare']
+    return df</code></pre>
+</div>
+</div>
+<div class="bg-gray-800 rounded-xl shadow-lg flex flex-col">
+<div class="flex items-center justify-between p-4 border-b border-gray-700">
+<h2 class="font-semibold text-lg text-white">ANOTHER_BLOCK</h2>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">play_arrow</span>
+</button>
+<button class="p-2 text-gray-300 hover:bg-gray-700 rounded-lg flex items-center justify-center">
+<span class="material-icons">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto code-block rounded-b-xl">
+<pre><code class="language-python text-sm"># Another block of code here
+def some_function():
+    print("This is another block.")</code></pre>
+</div>
+</div>
+</div>
+<div class="sticky bottom-8 right-8 z-10 self-end">
+<button class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-indigo-700 transition-transform transform hover:scale-110">
+<span class="material-icons text-3xl">add</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-1 flex flex-col bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+<div class="p-6 border-b border-gray-700 shrink-0">
+<h3 class="font-semibold text-lg text-white">Conversation with LLM</h3>
+</div>
+<div class="flex-1 p-6 space-y-6 overflow-y-auto custom-scrollbar">
+<div class="flex items-start gap-3 justify-end">
+<div class="bg-indigo-600 p-3 rounded-lg max-w-xs order-1">
+<p class="text-white text-sm">Can you help me set up a new phone with SSO using Google Authenticator?</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold shrink-0">U</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold shrink-0">A</div>
+<div class="bg-gray-700 p-3 rounded-lg max-w-xs">
+<p class="text-gray-300 text-sm">Certainly. First, you'll need to install the Google Authenticator app from your phone's app store. Have you done that?</p>
+</div>
+</div>
+<div class="flex items-start gap-3 justify-end">
+<div class="bg-indigo-600 p-3 rounded-lg max-w-xs order-1">
+<p class="text-white text-sm">Yes, I have it installed.</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold shrink-0">U</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold shrink-0">A</div>
+<div class="bg-gray-700 p-3 rounded-lg max-w-xs">
+<p class="text-gray-300 text-sm">Great. Now, on your computer, go to your account security settings and find the Two-Factor Authentication section. There should be an option to set up an authenticator app. You'll be shown a QR code.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 justify-end">
+<div class="bg-indigo-600 p-3 rounded-lg max-w-xs order-1">
+<p class="text-white text-sm">Okay, I see the QR code.</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold shrink-0">U</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold shrink-0">A</div>
+<div class="bg-gray-700 p-3 rounded-lg max-w-xs">
+<p class="text-gray-300 text-sm">Open the Google Authenticator app on your phone, tap the '+' button, and choose 'Scan a QR code'. Scan the code on your computer screen. This will add your account to the app, which will then generate a 6-digit code. Enter that code on your computer to verify. Don't forget to save the backup codes provided!</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold shrink-0">A</div>
+<div class="bg-gray-700 p-3 rounded-lg max-w-xs">
+<p class="text-gray-300 text-sm">Let me know if you need help with anything else!</p>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-gray-700 shrink-0">
+<div class="relative">
+<textarea class="w-full bg-gray-700 border border-gray-600 rounded-lg pl-4 pr-24 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-100 resize-none" id="message-input" placeholder="Say something..." rows="1"></textarea>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-2">
+<button class="recording-btn p-2 text-white bg-gray-600 rounded-full hover:bg-gray-500 transition flex items-center justify-center" id="record-btn">
+<span class="material-icons">mic</span>
+</button>
+<button class="p-2 bg-indigo-600 rounded-full hover:bg-indigo-700 transition flex items-center justify-center">
+<span class="material-icons text-white">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((el) => {
+                hljs.highlightElement(el);
+            });
+            const recordBtn = document.getElementById('record-btn');
+            const messageInput = document.getElementById('message-input');
+            let isRecording = false;
+            recordBtn.addEventListener('click', () => {
+                isRecording = !isRecording;
+                recordBtn.classList.toggle('active', isRecording);
+                if (isRecording) {
+                    messageInput.placeholder = 'Recording... Say something...';
+                } else {
+                    messageInput.placeholder = 'Say something...';
+                }
+            });
+        });
+    </script>
+</body></html>
